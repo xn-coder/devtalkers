@@ -116,7 +116,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 <p align="center">
   Made with ❤️ by the devtalkers community
 </p>
-
----
-
-<p align="center">🤖 Auto-generated with AI README Engine</p>
