@@ -1,118 +1,327 @@
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3a8a,100:0ea5e9&height=180&section=header&text=devtalkers&fontSize=42&fontColor=ffffff&animation=fadeIn" alt="devtalkers Banner" /></p>
 
-<h1 align="center">🚀 devtalkers</h1>
-
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Tech-Node.js-blue?style=for-the-badge">
-  <img src="https://img.shields.io/github/stars/xn-coder/devtalkers?style=for-the-badge">
-  <img src="https://img.shields.io/github/last-commit/xn-coder/devtalkers?style=for-the-badge">
-  <img src="https://img.shields.io/github/license/xn-coder/devtalkers?style=for-the-badge">
-</p>
-
-
-Here's a premium, modern, and minimal GitHub README for `devtalkers`, following all your rules!
-
----
-
-<p align="center">
-  <img src="src/logo.png" alt="devtalkers Logo" width="180"/>
-</p>
+<div align="center">
 
 # 🚀 devtalkers
 
-Welcome to devtalkers! A vibrant platform designed for developers to connect, share knowledge, and explore the latest trends in the tech world. Built for performance and an intuitive user experience.
+A full-stack Q&A platform for developers to ask, share, and discuss technical questions.
 
----
+</div>
 
-## ✨ Features
+<div align="center">
 
--   💬 **Interactive Discussions:** Engage in real-time conversations and share your insights with the community.
--   👨‍💻 **Developer Profiles:** Showcase your skills, projects, and contributions to the world.
--   🔍 **Smart Search:** Easily find relevant topics, users, and content across the platform.
--   🚀 **Performance-Optimized:** Experience a smooth and responsive application, designed for speed.
--   🛡️ **Secure Authentication:** Robust user login and data protection to keep your information safe.
+## 🛠️ Tech Stack & Repo Stats
 
-## 🧠 Tech Stack
+<div style="display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+  <img src="https://img.shields.io/github/languages/top/xn-coder/devtalkers?style=for-the-badge&color=1e3a8a" alt="Top Language">
+  <img src="https://img.shields.io/github/languages/count/xn-coder/devtalkers?style=for-the-badge&color=0ea5e9" alt="Language Count">
+  <img src="https://img.shields.io/github/license/xn-coder/devtalkers?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/github/stars/xn-coder/devtalkers?style=for-the-badge" alt="Stars">
+  <img src="https://img.shields.io/github/forks/xn-coder/devtalkers?style=for-the-badge" alt="Forks">
+</div>
 
-devtalkers is powered by a robust and modern technology stack to deliver a seamless experience:
+</div>
 
--   **Frontend:**
-    -   <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
-    -   <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-    -   <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-    -   <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
--   **Backend:**
-    -   <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
--   **Package Manager:**
-    -   <img src="https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm" />
+<br>
 
-## ⚙️ Installation
+<div align="center">
 
-To get devtalkers up and running on your local machine, follow these simple steps:
+## 📖 Overview
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/devtalkers.git
-    cd devtalkers
-    ```
-    _Replace `https://github.com/your-username/devtalkers.git` with the actual repository URL._
+**DevTalkers** is a full-stack Question & Answer web platform where users can ask technical questions, provide answers, browse topics by tags, and manage their profiles. The system follows a classic CRUD architecture with authentication, authorization, and AI chat integration.
 
-2.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
-    _This command will install all necessary frontend (Angular) and backend (Node.js) packages listed in `package.json`._
+The repository contains a **TypeScript/Angular frontend** and a **Java/Spring Boot backend**, communicating via a secured REST API.
 
-## ▶️ Usage
+</div>
 
-Once installed, you can start the development server to run devtalkers:
+<br>
+
+<div align="center">
+
+## 🏗️ Architecture & API Routes
+
+### Project Structure
+
+<div style="display:inline-block; max-width:600px;">
+
+**Frontend (`src/`)** – Angular 17 standalone components, Bootstrap 5 styling, RxJS state management, and HttpClient with JWT interceptors.
+
+```mermaid
+graph TD
+    subgraph Frontend
+        A[App Component] -->|Routes| B[Nav-Bar]
+        A -->|Routes| C[Home]
+        A -->|Routes| D[Questions]
+        A -->|Routes| E[Profile]
+        A -->|Routes| F[AI Chat]
+        A -->|Routes| G[Login/Signup]
+    end
+
+    subgraph Backend
+        H[Spring Boot] -->|REST API| I[MySQL]
+        H -->|JWT Auth| G
+    end
+
+    C -->|HttpClient| H
+    D -->|HttpClient| H
+    E -->|HttpClient| H
+    F -->|HttpClient| H
+```
+
+</div>
+
+### Key API Routes (18 Routes)
+
+| Route | Auth | Description |
+|-------|------|-------------|
+| `/login` | No | User login |
+| `/signup` | No | Register new account |
+| `/home` | Yes | Dashboard |
+| `/questions` | Yes | Browse all questions |
+| `/question/:id` | Yes | View single question |
+| `/ask-question` | Yes | Post new question |
+| `/tags` | Yes | Browse tags |
+| `/profile/:id` | Yes | User profile |
+| `/users` | Yes | User list |
+| `/aichat` | Yes | AI chat integration |
+| `/aichat/:id` | Yes | AI chat by ID |
+| `/add-tag` | Yes | Add new tag |
+| `/search/:query` | Yes | Search questions |
+| `/saves` | Yes | Saved questions |
+| `/temp` | No | Temporary page |
+
+</div>
+
+<br>
+
+<div align="center">
+
+## 📦 Installation & Setup
+
+### Prerequisites
+
+- **Node.js** (compatible with Angular 17) + npm
+- **Java JDK 17** + Maven
+- **MySQL** database server
+- **Git**
+
+### Frontend Setup
 
 ```bash
+# 1. Clone the repository
+git clone https://github.com/xn-coder/devtalkers.git
+cd devtalkers
+
+# 2. Install dependencies
+npm install
+
+# 3. Start development server (port 4200)
 npm start
 ```
-_This command typically starts the Angular development server, which may also handle a simple Node.js backend if configured._
 
-Open your browser and navigate to `http://localhost:4200` (or the port specified in your console) to see devtalkers in action!
+### Backend Setup
 
-## 📂 Project Structure
+```bash
+# 1. Navigate to backend
+cd backend
 
-A concise overview of the project's directory and file organization:
+# 2. Run with Maven wrapper
+./mvnw spring-boot:run
 
--   `README.md`: The main documentation file you're currently reading.
--   `angular.json`: Angular CLI configuration for the project workspace.
--   `package.json`: Defines project metadata and manages dependencies for both Node.js and Angular.
--   `package-lock.json`: Records the exact version of each dependency for consistent installs.
--   `tsconfig.json`: Base TypeScript configuration for the entire project.
--   `tsconfig.app.json`: TypeScript configuration specific to the Angular application.
--   `tsconfig.spec.json`: TypeScript configuration tailored for testing files.
--   `.editorconfig`: Defines and maintains consistent coding styles across different editors.
--   `.gitignore`: Specifies intentionally untracked files to be ignored by Git.
--   `src/`: Contains all the primary source code for the devtalkers application.
-    -   `src/load-env.js`: Utility script for loading environment variables.
-    -   `src/favicon.ico`: The website's favicon, displayed in browser tabs.
-    -   `src/index.html`: The main HTML file, serving as the entry point for the Angular app.
-    -   `src/main.ts`: The main TypeScript entry file for bootstrapping the Angular application.
-    -   `src/logo.png`: The primary logo asset for the project.
-    -   `src/styles.css`: Global styles definitions for the application's look and feel.
+# Alternative: Run via Docker
+docker build -t devtalker .
+docker run -p 8080:8080 devtalker
+```
 
-## 🤝 Contributing
+### Environment Configuration
 
-We'd love for you to contribute to devtalkers! If you have ideas, bug reports, or want to improve the codebase, please:
+**Backend** (`backend/.env`):
+- Database connection URL, username, password
+- JWT secret key
+- Server port configuration
 
-1.  Fork the repository.
-2.  Create a new branch (`git checkout -b feature/YourFeature`).
-3.  Make your changes and ensure tests pass.
-4.  Commit your changes (`git commit -m 'feat: Add Your Feature'`).
-5.  Push to the branch (`git push origin feature/YourFeature`).
-6.  Open a Pull Request.
+**Frontend** (`src/environments/`):
+- `environment.ts`: `apiUrl: 'http://localhost:8080/api/'` (development)
+- `environment.prod.ts`: `apiUrl: 'https://xncoder.onrender.com/api/'` (production)
 
-Please refer to our [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+**Frontend Dotenv Loading**:
+- `src/load-env.js` reads `.env` file at runtime and injects vars into `process.env`
 
-## 📜 License
+</div>
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+<br>
 
----
-<p align="center">
-  Made with ❤️ by the devtalkers community
-</p>
+<div align="center">
+
+## 🛠️ Available Scripts
+
+| Operation | Frontend Command | Backend Command |
+|-----------|-----------------|-----------------|
+| Install deps | `npm install` | `./mvnw install` |
+| Development server | `npm start` | `./mvnw spring-boot:run` |
+| Production build | `npm run build` | `./mvnw package` |
+| Unit tests | `npm test` | `./mvnw test` |
+| Docker build | N/A | `docker build -t devtalker .` |
+| Docker run | N/A | `docker run -p 8080:8080 devtalker` |
+
+</div>
+
+<br>
+
+<div align="center">
+
+## 📸 Screenshots & Previews
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; max-width: 800px; justify-content: center;">
+
+  ![Preview](src/assets/pixelcut-export.jpeg)
+  ![Preview](src/assets/profile.png)
+  ![Preview](src/assets/bronze.png)
+  ![Preview](src/assets/silver.png)
+  ![Preview](src/assets/gold.png)
+
+</div>
+
+</div>
+
+<br>
+
+<div align="center">
+
+## 📂 Directory Overview
+
+### Frontend Structure (`src/`)
+
+```mermaid
+treegraph TB
+    src
+        app
+            components
+                add-tags
+                aichat
+                ask-questions
+                home
+                login
+                nav-bar
+                popup
+                profile-activity
+                profile-body
+                profile-info
+                profile-saves
+                profile-settings
+                profile
+                question-answer
+                questions
+                saves
+            app.module.ts
+            app-routing.module.ts
+            app.component.ts
+            environments
+                env.ts
+                env.prod.ts
+            styles.css
+            index.html
+            main.ts
+        angular.json
+        package.json
+        tsconfig.json
+        tsconfig.app.json
+        tsconfig.spec.json
+        .editorconfig
+        .gitignore
+```
+
+### Backend Structure (`backend/`)
+
+```mermaid
+treegraph TB
+    backend
+        src
+            main
+                java
+                    com.xncoder.devtalker
+                        Controllers
+                            AuthenticationController.java
+                            AnswerController.java
+                            ChatController.java
+                            QuestionsController.java
+                            TagController.java
+                            UserController.java
+                        Models
+                            Answer.java
+                            Question.java
+                            Tag.java
+                            User.java
+                        DTO
+                            AllQuestionDTO.java
+                            AnswerDTO.java
+                            QuestionDTO.java
+                            TagDTO.java
+                        Repositories
+                            AnswerRepo.java
+                            AuthenticationRepo.java
+                            QuestionsRepo.java
+                            TagRepo.java
+                            UserRepo.java
+                        SecurityConfig.java
+                        JwtSecurity.java
+                        AccessCorsFilter.java
+                        DevtalkerApplication.java
+                resources
+                    application.properties
+                    image.txt
+        pom.xml
+        Dockerfile
+        .env
+        .gitattributes
+        .gitignore
+        .mvn/wrapper/maven-wrapper.properties
+        mvnw
+        mvnw.cmd
+```
+
+</div>
+
+<br>
+
+<div align="center">
+
+## 🔐 Authentication & Security
+
+- **JWT Tokens**: `io.jsonwebtoken:jjwt:0.9.1` for secure stateless authentication
+- **Spring Security**: Filter-based security chain with CORS configuration
+- **Password Encoding**: BCryptPasswordEncoder for secure password storage
+- **CORS**: Configured to allow frontend origin during development
+
+## 🐳 Docker Deployment
+
+Multi-stage build using Maven and OpenJDK 17 slim:
+
+```bash
+docker build -t devtalker .
+docker run -p 8080:8080 devtalker
+```
+
+Production API URL: `https://xncoder.onrender.com`
+
+</div>
+
+<br>
+
+<div align="center">
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+</div>
+
+<br>
+
+<div align="center">
+
+**💡 Made with ❤️ by the devtalkers community**
+
+</div>
+
+<!-- readme-builder:fingerprint=810a2f83053a3f57 -->
